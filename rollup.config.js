@@ -36,6 +36,7 @@ const experimentAssets = {
       }
     };
     emitDirectory('public/experiments', 'experiments');
+    emitDirectory('public/viajes', 'viajes');
   }
 };
 

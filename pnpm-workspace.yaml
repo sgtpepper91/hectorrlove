@@ -27,3 +27,4 @@ minimumReleaseAgeExclude:
   - '@rollup/rollup-win32-x64-gnu@4.63.4 || 4.64.10'
   - '@rollup/rollup-win32-x64-msvc@4.63.4 || 4.64.10'
   - rollup@4.63.4 || 4.64.10
+  - eslint-plugin-lit@2.4.0

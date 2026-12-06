@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <meta
+      name="description"
+      content="Europa Imperial y Flandes · Itinerario del 19 de marzo al 3 de abril de 2027."
+    />
+    <title>Europa Imperial y Flandes · 2027</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./vendor/leaflet.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./vendor/leaflet.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#itinerary">Ir al itinerario</a>
+    <main class="journey">
+      <aside class="sidebar" aria-label="Itinerario del viaje">
+        <header class="trip-header">
+          <div class="edition">
+            <span class="monogram" aria-hidden="true">E.</span
+            ><span
+              >CUADERNO DE VIAJE <span class="edition-year">/ 2027</span></span
+            >
+          </div>
+          <p class="eyebrow">19 MARZO — 03 ABRIL</p>
+          <h1>Europa Imperial<br /><em>y Flandes</em></h1>
+          <p class="intro">Seis ciudades, un viaje para recordar.</p>
+          <div class="trip-stats" aria-label="Resumen del viaje">
+            <span><strong>16</strong> días</span
+            ><span><strong>6</strong> ciudades</span
+            ><span><strong>14</strong> noches</span>
+          </div>
+          <div class="header-bottom">
+            <span class="small-note">Todos los horarios son locales</span>
+            <div class="themes" role="group" aria-label="Tema de la página">
+              <button
+                type="button"
+                class="theme light"
+                data-theme="light"
+                aria-label="Tema claro"
+                aria-pressed="true"
+              ></button>
+              <button
+                type="button"
+                class="theme dark"
+                data-theme="dark"
+                aria-label="Tema oscuro"
+                aria-pressed="false"
+              ></button>
+              <button
+                type="button"
+                class="theme sepia"
+                data-theme="sepia"
+                aria-label="Tema sepia"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+        </header>
+        <nav class="panel-nav" aria-label="Contenido del viaje">
+          <button type="button" data-panel="days" aria-pressed="true">
+            Día a día <span>16</span>
+          </button>
+          <button type="button" data-panel="hotels" aria-pressed="false">
+            Hoteles <span>6</span>
+          </button>
+          <button type="button" data-panel="transfers" aria-pressed="false">
+            Traslados <span>8</span>
+          </button>
+        </nav>
+        <div id="itinerary" class="panel-body" tabindex="-1">
+          <section id="days" aria-label="Itinerario por día"></section>
+          <section id="hotels" aria-label="Hoteles previstos" hidden></section>
+          <section id="transfers" aria-label="Vuelos y trenes" hidden></section>
+          <noscript
+            ><p>
+              Activa JavaScript para explorar el itinerario. Ruta: México →
+              París → Budapest (20–22 marzo) → Viena (22–24) → Praga (24–26) →
+              Ámsterdam (26–29) → Bruselas (29 marzo–1 abril) → París (1–3
+              abril) → México.
+            </p></noscript
+          >
+          <footer class="panel-footer">
+            Europa Imperial y Flandes <span>·</span> Marzo / Abril 2027
+          </footer>
+        </div>
+      </aside>
+      <section class="map-section" aria-label="Mapa interactivo del viaje">
+        <div class="map-toolbar">
+          <div class="map-heading">
+            <span class="eyebrow">EL RECORRIDO</span>
+            <p id="map-title" role="status">Europa, de un vistazo</p>
+          </div>
+          <div
+            class="view-controls"
+            role="group"
+            aria-label="Encuadre del mapa"
+          >
+            <button type="button" id="europe-view" aria-pressed="true">
+              Europa
+            </button>
+            <button type="button" id="world-view" aria-pressed="false">
+              Viaje completo <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="map-filters" role="group" aria-label="Capas del mapa">
+          <button type="button" data-layer="flight" aria-pressed="true">
+            <span class="key flight"></span>Vuelos
+          </button>
+          <button type="button" data-layer="train" aria-pressed="true">
+            <span class="key train"></span>Trenes
+          </button>
+          <button type="button" data-layer="excursion" aria-pressed="true">
+            <span class="key excursion"></span>Excursiones
+          </button>
+          <button type="button" data-layer="hotel" aria-pressed="true">
+            <span class="key hotel"></span>Hoteles
+          </button>
+        </div>
+        <div id="map" aria-label="Ciudades, hoteles y rutas" tabindex="0"></div>
+        <p id="map-error" class="map-error" role="status" hidden>
+          El mapa no está disponible. Puedes consultar todo el itinerario y
+          abrir las ubicaciones de los hoteles desde el panel.
+        </p>
+        <div class="map-caption">
+          <span class="compass" aria-hidden="true">✧</span
+          ><span
+            >Un viaje hacia el corazón de Europa.<small
+              >Rutas orientativas · No representan vías ferroviarias ni
+              trayectorias de vuelo exactas.</small
+            ></span
+          >
+        </div>
+      </section>
+    </main>
+    <button
+      type="button"
+      id="mobile-toggle"
+      aria-expanded="false"
+      aria-controls="itinerary"
+    >
+      Explorar itinerario <span aria-hidden="true">↑</span>
+    </button>
+  </body>
+</html>
