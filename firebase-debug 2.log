@@ -1,0 +1,57 @@
+[debug] [2026-10-18T19:06:55.520Z] ----------------------------------------------------------------------
+[debug] [2026-10-18T19:06:55.521Z] Command:       /usr/local/bin/node /usr/local/bin/firebase projects:list --json
+[debug] [2026-10-18T19:06:55.521Z] CLI Version:   15.33.0
+[debug] [2026-10-18T19:06:55.521Z] Platform:      darwin
+[debug] [2026-10-18T19:06:55.521Z] Node Version:  v24.13.0
+[debug] [2026-10-18T19:06:55.521Z] Detected Agent: codex_cli
+[debug] [2026-10-18T19:06:55.521Z] Time:          Sun Oct 18 2026 13:06:55 GMT-0600 (Central Standard Time)
+[debug] [2026-10-18T19:06:55.521Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-10-18T19:06:55.526Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-10-18T19:06:55.611Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-10-18T19:06:55.611Z] > authorizing via signed-in user (sergeant.pepper.01@gmail.com)
+[debug] [2026-10-18T19:06:55.612Z] Checked if tokens are valid: false, expires at: 1791665141647
+[debug] [2026-10-18T19:06:55.612Z] Checked if tokens are valid: false, expires at: 1791665141647
+[debug] [2026-10-18T19:06:55.612Z] > refreshing access token with scopes: []
+[debug] [2026-10-18T19:06:55.613Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-10-18T19:06:55.613Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-10-18T19:06:55.814Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-10-18T19:06:55.814Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-10-18T19:06:55.815Z] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-10-18T19:06:55.835Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-10-18T19:06:55.835Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[warn] ⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2026-10-18T19:06:55.836Z] Failed to fetch MOTD Error: EPERM: operation not permitted, open '/Users/hectorrlv/.config/configstore/firebase-tools.json.71705600'
+[debug] [2026-10-18T19:06:55.936Z] FirebaseError: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+    at invalidCredentialError (/usr/local/lib/node_modules/firebase-tools/lib/auth.js:178:12)
+    at refreshTokens (/usr/local/lib/node_modules/firebase-tools/lib/auth.js:607:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async getAccessToken (/usr/local/lib/node_modules/firebase-tools/lib/apiv2.js:53:18)
+    at async Client.addAuthHeader (/usr/local/lib/node_modules/firebase-tools/lib/apiv2.js:209:21)
+    at async Client.request (/usr/local/lib/node_modules/firebase-tools/lib/apiv2.js:156:34)
+    at async getProjectPage (/usr/local/lib/node_modules/firebase-tools/lib/management/projects.js:301:17)
+    at async getFirebaseProjectPage (/usr/local/lib/node_modules/firebase-tools/lib/management/projects.js:318:23)
+    at async listFirebaseProjects (/usr/local/lib/node_modules/firebase-tools/lib/management/projects.js:347:29)
+    at async Command.actionFn (/usr/local/lib/node_modules/firebase-tools/lib/commands/projects-list.js:51:20)
+[error] 
+[error] Error: Failed to list Firebase projects. See firebase-debug.log for more info.
+[debug] [2026-10-18T19:06:56.200Z] Error: EPERM: operation not permitted, open '/Users/hectorrlv/.config/configstore/firebase-tools.json.1716327854'
+    at Object.openSync (node:fs:559:18)
+    at writeFile.writeFileSync [as sync] (/usr/local/lib/node_modules/firebase-tools/node_modules/write-file-atomic/index.js:205:13)
+    at set all (/usr/local/lib/node_modules/firebase-tools/node_modules/configstore/index.js:61:20)
+    at Configstore.delete (/usr/local/lib/node_modules/firebase-tools/node_modules/configstore/index.js:101:12)
+    at process.<anonymous> (/usr/local/lib/node_modules/firebase-tools/lib/bin/cli.js:95:45)
+    at process.emit (node:events:520:35)
+    at process.exit (node:internal/process/per_thread:236:15)
+    at Timeout._onTimeout (/usr/local/lib/node_modules/firebase-tools/lib/errorOut.js:20:17)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+[error] 
+[error] Error: An unexpected error has occurred.
