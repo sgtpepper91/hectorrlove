@@ -1,5 +1,7 @@
 allowBuilds:
   esbuild: true
+overrides:
+  '@web/rollup-plugin-html>glob': 14.0.7
 minimumReleaseAgeExclude:
   - '@rollup/rollup-android-arm-eabi@4.63.4 || 4.64.10'
   - '@rollup/rollup-android-arm64@4.63.4 || 4.64.10'
