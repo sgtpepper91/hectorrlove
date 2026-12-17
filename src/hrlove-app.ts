@@ -55,8 +55,8 @@ const projectLogos = {
 
 @customElement('hrlove-app')
 export class HrloveApp extends LitElement {
-  @state() private measurementChoice: MeasurementChoice = storedMeasurementChoice();
-  @state() private showMeasurement = this.measurementChoice === null;
+  @state() private accessor measurementChoice: MeasurementChoice = storedMeasurementChoice();
+  @state() private accessor showMeasurement = this.measurementChoice === null;
 
   override connectedCallback() {
     super.connectedCallback();
