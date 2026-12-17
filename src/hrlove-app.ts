@@ -1,8 +1,52 @@
 import { LitElement, css, html } from 'lit';
-import { customElement } from 'lit/decorators.js';
+import { customElement, state } from 'lit/decorators.js';
 import { experiments, links, projects } from './content.js';
 import galeriaLogo from './images/galeria-hrlv-logo.png';
 import ligaMxLogo from './images/ligamx-hrlv-logo.png';
+
+const measurementId = 'G-TZ6249V767';
+const measurementPreference = 'hrlove-analytics-consent-v1';
+const measurementPage = () => location.protocol === 'https:'
+  && location.hostname === 'hectorrlove.com' && location.pathname === '/';
+type MeasurementChoice = 'accepted' | 'declined' | null;
+type TagWindow = Window & {
+  dataLayer?: IArguments[];
+  gtag?: (...args: unknown[]) => void;
+} & Record<`ga-disable-${string}`, boolean>;
+
+function storedMeasurementChoice(): MeasurementChoice {
+  if (!measurementPage()) return null;
+  try {
+    const value = localStorage.getItem(measurementPreference);
+    return value === 'accepted' || value === 'declined' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyMeasurementChoice(accepted: boolean) {
+  if (!measurementPage()) return;
+  const tagWindow = window as unknown as TagWindow;
+  tagWindow[`ga-disable-${measurementId}`] = !accepted;
+  if (!accepted || document.getElementById('hrlove-google-tag')) return;
+
+  tagWindow.dataLayer ??= [];
+  // Keep the Arguments object used by the official Google tag bootstrap.
+  // eslint-disable-next-line prefer-rest-params
+  tagWindow.gtag ??= function () { tagWindow.dataLayer?.push(arguments); };
+  tagWindow.gtag('js', new Date());
+  tagWindow.gtag('config', measurementId, {
+    allow_google_signals: false,
+    cookie_domain: 'none',
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname
+  });
+  const tag = document.createElement('script');
+  tag.id = 'hrlove-google-tag';
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(tag);
+}
 
 const projectLogos = {
   galeria: galeriaLogo,
@@ -11,6 +55,22 @@ const projectLogos = {
 
 @customElement('hrlove-app')
 export class HrloveApp extends LitElement {
+  @state() private measurementChoice: MeasurementChoice = storedMeasurementChoice();
+  @state() private showMeasurement = this.measurementChoice === null;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    applyMeasurementChoice(this.measurementChoice === 'accepted');
+  }
+
+  private chooseMeasurement(choice: Exclude<MeasurementChoice, null>) {
+    this.measurementChoice = choice;
+    try { localStorage.setItem(measurementPreference, choice); } catch { /* Keep choice for this page. */ }
+    applyMeasurementChoice(choice === 'accepted');
+    this.showMeasurement = false;
+    void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.measurement-settings')?.focus());
+  }
+
   static override styles = css`
     :host {
       --ink: #171718;
@@ -68,6 +128,17 @@ export class HrloveApp extends LitElement {
     .contact { display: flex; gap: 1.25rem; }
     .contact a { font-size: .82rem; font-weight: 700; text-decoration: none; }
     .contact a:hover { color: var(--accent); }
+    .measurement-settings, .measurement-notice button {
+      background: var(--paper); border: 1px solid var(--muted); border-radius: .4rem;
+      color: var(--ink); cursor: pointer; font: inherit; font-size: .82rem; padding: .65rem .85rem;
+    }
+    .measurement-notice {
+      background: var(--paper); border: 1px solid var(--muted); border-radius: .75rem;
+      bottom: 1rem; box-shadow: 0 4px 22px #0002; inset-inline-end: 1rem;
+      max-width: min(26rem, calc(100vw - 2rem)); padding: 1rem; position: fixed; z-index: 2;
+    }
+    .measurement-notice p { margin: .45rem 0 .75rem; font-size: .9rem; }
+    .measurement-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
     .copyright { color: var(--muted); font-size: .75rem; }
     @media (prefers-color-scheme: dark) {
       :host { --ink: #f0efec; --muted: #aaa6a0; --paper: #171718; --card: #222122; --line: #383637; --accent: #ff5b64; }
@@ -144,8 +215,19 @@ export class HrloveApp extends LitElement {
         </div></section>
         <footer><div class="shell footer-inner">
           <div class="contact"><a href=${links.github} target="_blank" rel="noreferrer">GitHub</a><a href=${links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href=${links.email}>Email</a></div>
+          ${measurementPage() ? html`<button type="button" class="measurement-settings" aria-expanded=${this.showMeasurement ? 'true' : 'false'}
+            @click=${() => { this.showMeasurement = !this.showMeasurement; }}>Preferencias de medición</button>` : ''}
           <span class="copyright">© ${new Date().getFullYear()} H·R·LOVE</span>
         </div></footer>
+        ${measurementPage() && this.showMeasurement ? html`
+          <aside class="measurement-notice" aria-label="Medición opcional" lang="es">
+            <strong>Medición opcional</strong>
+            <p>Google Analytics nos ayuda a saber cuántas visitas recibe esta página. Puedes seguir navegando sin aceptarlo y cambiar tu decisión al pie.</p>
+            <div class="measurement-actions">
+              <button type="button" @click=${() => { this.chooseMeasurement('declined'); }}>No aceptar</button>
+              <button type="button" @click=${() => { this.chooseMeasurement('accepted'); }}>Aceptar medición</button>
+            </div>
+          </aside>` : ''}
       </main>
     `;
   }
