@@ -68,7 +68,7 @@ export class HrloveApp extends LitElement {
     try { localStorage.setItem(measurementPreference, choice); } catch { /* Keep choice for this page. */ }
     applyMeasurementChoice(choice === 'accepted');
     this.showMeasurement = false;
-    void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.measurement-settings')?.focus());
+    void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.measurement-settings')?.focus({ preventScroll: true }));
   }
 
   static override styles = css`
