@@ -9,6 +9,10 @@ const measurementPreference = 'hrlove-analytics-consent-v1';
 const measurementPage = () => location.protocol === 'https:'
   && location.hostname === 'hectorrlove.com' && location.pathname === '/';
 type MeasurementChoice = 'accepted' | 'declined' | null;
+type PortfolioClick =
+  | ['portfolio_project_click', 'ligamx' | 'galeria']
+  | ['portfolio_contact_click', 'email']
+  | ['portfolio_profile_click', 'github' | 'linkedin'];
 type TagWindow = Window & {
   dataLayer?: IArguments[];
   gtag?: (...args: unknown[]) => void;
@@ -69,6 +73,26 @@ export class HrloveApp extends LitElement {
     applyMeasurementChoice(choice === 'accepted');
     this.showMeasurement = false;
     void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.measurement-settings')?.focus({ preventScroll: true }));
+  }
+
+  private trackPortfolioClick(event: MouseEvent, ...[name, target]: PortfolioClick) {
+    if (
+      event.defaultPrevented ||
+      (event.type === 'auxclick' && event.button !== 1) ||
+      !measurementPage() ||
+      this.measurementChoice !== 'accepted' ||
+      storedMeasurementChoice() === 'declined'
+    ) return;
+
+    const tagWindow = window as unknown as TagWindow;
+    if (tagWindow[`ga-disable-${measurementId}`] !== false) return;
+
+    // Send fixed destinations only, never the href or email address.
+    tagWindow.gtag?.('event', name, {
+      send_to: measurementId,
+      portfolio_target: target,
+      page_location: location.origin + location.pathname,
+    });
   }
 
   static override styles = css`
@@ -185,7 +209,9 @@ export class HrloveApp extends LitElement {
           <p class="section-label">01 — Featured projects</p>
           <div class="projects">
             ${projects.map(project => html`
-              <a class="project" href=${project.url} target="_blank" rel="noreferrer">
+              <a class="project" href=${project.url} target="_blank" rel="noreferrer"
+                @click=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_project_click', project.logo)}
+                @auxclick=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_project_click', project.logo)}>
                 <div class="project-top"><span>${project.number}</span><span>↗</span></div>
                 <div class="project-logo" aria-hidden="true"><img src=${projectLogos[project.logo]} alt="" /></div>
                 <div><h3>${project.title}</h3><p>${project.description}</p></div>
@@ -214,7 +240,16 @@ export class HrloveApp extends LitElement {
           </div>
         </div></section>
         <footer><div class="shell footer-inner">
-          <div class="contact"><a href=${links.github} target="_blank" rel="noreferrer">GitHub</a><a href=${links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href=${links.email}>Email</a></div>
+          <div class="contact">
+            <a href=${links.github} target="_blank" rel="noreferrer"
+              @click=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_profile_click', 'github')}
+              @auxclick=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_profile_click', 'github')}>GitHub</a>
+            <a href=${links.linkedin} target="_blank" rel="noreferrer"
+              @click=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_profile_click', 'linkedin')}
+              @auxclick=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_profile_click', 'linkedin')}>LinkedIn</a>
+            <a href=${links.email}
+              @click=${(event: MouseEvent) => this.trackPortfolioClick(event, 'portfolio_contact_click', 'email')}>Email</a>
+          </div>
           ${measurementPage() ? html`<button type="button" class="measurement-settings" aria-expanded=${this.showMeasurement ? 'true' : 'false'}
             @click=${() => { this.showMeasurement = !this.showMeasurement; }}>Preferencias de medición</button>` : ''}
           <span class="copyright">© ${new Date().getFullYear()} H·R·LOVE</span>
@@ -222,7 +257,7 @@ export class HrloveApp extends LitElement {
         ${measurementPage() && this.showMeasurement ? html`
           <aside class="measurement-notice" aria-label="Medición opcional" lang="es">
             <strong>Medición opcional</strong>
-            <p>Google Analytics nos ayuda a saber cuántas visitas recibe esta página. Puedes seguir navegando sin aceptarlo y cambiar tu decisión al pie.</p>
+            <p>Google Analytics nos ayuda a medir las visitas y los clics en proyectos y enlaces de contacto. Puedes seguir navegando sin aceptarlo y cambiar tu decisión al pie.</p>
             <div class="measurement-actions">
               <button type="button" @click=${() => { this.chooseMeasurement('declined'); }}>No aceptar</button>
               <button type="button" @click=${() => { this.chooseMeasurement('accepted'); }}>Aceptar medición</button>
